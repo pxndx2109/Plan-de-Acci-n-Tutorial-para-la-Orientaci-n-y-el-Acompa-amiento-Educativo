@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plan de Acción Tutorial | I.E.T.A. Vicente Hondarza</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --forest: #1c3f2b;
+      --forest-mid: #2e5e40;
+      --forest-light: #4a8a5c;
+      --gold: #c8922a;
+      --gold-light: #e8b85a;
+      --cream: #f6f0e4;
+      --cream-dark: #ede4d0;
+      --ink: #1a1a1a;
+      --ink-mid: #3a3a3a;
+      --ink-soft: #666;
+      --white: #ffffff;
+      --border: rgba(28,63,43,0.15);
+      --shadow: 0 4px 32px rgba(28,63,43,0.12);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 300;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    /* ============ NAV ============ */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(28,63,43,0.97);
+      backdrop-filter: blur(12px);
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+
+    .nav-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      letter-spacing: 0.05em;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex; gap: 0; list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.4rem 0.85rem;
+      border-radius: 3px;
+      transition: all 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold-light); background: rgba(200,146,42,0.1); }
+
+    /* Progress bar */
+    #progress-bar {
+      position: fixed; top: 60px; left: 0; z-index: 99;
+      height: 3px; width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      transition: width 0.1s;
+    }
+
+    /* ============ HERO ============ */
+    .hero {
+      min-height: 100vh;
+      background: var(--forest);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      padding: 120px 2rem 80px;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 20% 80%, rgba(74,138,92,0.2) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 60% at 80% 20%, rgba(200,146,42,0.1) 0%, transparent 50%);
+    }
+
+    .hero-grid {
+      position: absolute; inset: 0; opacity: 0.04;
+      background-image: linear-gradient(var(--cream) 1px, transparent 1px),
+                        linear-gradient(90deg, var(--cream) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 900px; width: 100%;
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      background: rgba(200,146,42,0.15);
+      border: 1px solid rgba(200,146,42,0.3);
+      border-radius: 100px;
+      padding: 0.4rem 1.2rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 2rem;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.8s 0.15s ease both;
+    }
+
+    .hero-title .accent { color: var(--gold-light); font-style: italic; }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.65);
+      max-width: 640px;
+      margin: 0 auto 3rem;
+      font-weight: 300;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+
+    .hero-meta {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem;
+      animation: fadeUp 0.8s 0.45s ease both;
+    }
+
+    .hero-meta-item {
+      text-align: center;
+    }
+
+    .hero-meta-label {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block; margin-bottom: 0.2rem;
+    }
+
+    .hero-meta-value {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.8);
+    }
+
+    .hero-divider {
+      width: 1px; height: 40px;
+      background: rgba(255,255,255,0.15);
+      align-self: center;
+    }
+
+    .scroll-hint {
+      position: absolute; bottom: 40px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      color: rgba(255,255,255,0.4);
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      animation: fadeUp 1s 1s ease both;
+    }
+
+    .scroll-arrow {
+      width: 20px; height: 20px;
+      border-right: 1px solid rgba(255,255,255,0.3);
+      border-bottom: 1px solid rgba(255,255,255,0.3);
+      transform: rotate(45deg);
+      animation: bounce 1.5s infinite;
+    }
+
+    /* ============ SECTIONS ============ */
+    .section-wrapper {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    .section-intro {
+      background: var(--white);
+      border-top: 4px solid var(--forest);
+    }
+
+    .section-diag { background: var(--cream); }
+    .section-tutor { background: var(--cream-dark); }
+    .section-pat { background: var(--forest); }
+    .section-concl { background: var(--white); }
+    .section-refs { background: var(--cream); }
+
+    .section-label {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .section-label::before {
+      content: '';
+      display: block; width: 24px; height: 2px;
+      background: var(--gold);
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 600;
+      line-height: 1.15;
+      margin-bottom: 2rem;
+    }
+
+    .section-pat .section-title,
+    .section-pat h3,
+    .section-pat p,
+    .section-pat .section-label,
+    .section-pat li { color: var(--cream); }
+
+    .section-pat .section-label { color: var(--gold-light); }
+    .section-pat .section-label::before { background: var(--gold-light); }
+    .section-pat .section-title { color: var(--white); }
+
+    .lead-text {
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--ink-mid);
+      max-width: 760px;
+      margin-bottom: 2.5rem;
+      line-height: 1.9;
+    }
+
+    p {
+      margin-bottom: 1.25rem;
+      color: var(--ink-mid);
+    }
+
+    h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--forest);
+      margin: 2rem 0 0.75rem;
+    }
+
+    h4 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--forest);
+      margin: 1.5rem 0 0.5rem;
+    }
+
+    /* ============ INTRO GRID ============ */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      margin-top: 3rem;
+    }
+
+    .intro-col h3 { margin-top: 0; }
+
+    /* ============ INFO CARDS ============ */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin: 2.5rem 0;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 8px;
+      padding: 1.75rem;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover { transform: translateY(-3px); box-shadow: 0 8px 40px rgba(28,63,43,0.15); }
+
+    .card-icon {
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, var(--forest), var(--forest-light));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+    }
+
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--forest);
+      margin-bottom: 0.5rem;
+    }
+
+    .card p { font-size: 0.88rem; margin: 0; color: var(--ink-soft); }
+
+    /* ============ SWOT TABLE ============ */
+    .swot-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+
+    .swot-cell {
+      padding: 1.5rem;
+      border-radius: 8px;
+    }
+
+    .swot-cell.f { background: rgba(46,94,64,0.08); border-left: 3px solid var(--forest); }
+    .swot-cell.d { background: rgba(200,146,42,0.08); border-left: 3px solid var(--gold); }
+    .swot-cell.o { background: rgba(74,138,92,0.1); border-left: 3px solid var(--forest-light); }
+    .swot-cell.a { background: rgba(180,60,50,0.06); border-left: 3px solid #b43c32; }
+
+    .swot-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .swot-cell.f .swot-label { color: var(--forest); }
+    .swot-cell.d .swot-label { color: var(--gold); }
+    .swot-cell.o .swot-label { color: var(--forest-light); }
+    .swot-cell.a .swot-label { color: #b43c32; }
+
+    .swot-cell ul { padding-left: 1rem; }
+    .swot-cell li { font-size: 0.85rem; color: var(--ink-mid); margin-bottom: 0.3rem; }
+
+    /* ============ MODALITIES ============ */
+    .modality-tabs {
+      display: flex; gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .tab-btn {
+      padding: 0.5rem 1.2rem;
+      border-radius: 100px;
+      border: 1.5px solid var(--border);
+      background: transparent;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: var(--ink-mid);
+    }
+
+    .tab-btn.active {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: var(--white);
+    }
+
+    .modality-panel { display: none; }
+    .modality-panel.active { display: block; animation: fadeIn 0.3s ease; }
+
+    .modality-content {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 2rem;
+      border: 1px solid var(--border);
+    }
+
+    .modality-header {
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .modality-badge {
+      background: var(--forest);
+      color: var(--white);
+      padding: 0.3rem 0.8rem;
+      border-radius: 100px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    /* ============ TIMELINE / PAT ============ */
+    .timeline {
+      position: relative;
+      margin: 3rem 0;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 40px; top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--gold), var(--gold-light), rgba(200,146,42,0.2));
+    }
+
+    .timeline-phase {
+      display: flex; gap: 2rem;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+
+    .timeline-marker {
+      flex-shrink: 0;
+      width: 80px;
+      display: flex; flex-direction: column; align-items: center;
+    }
+
+    .timeline-dot {
+      width: 20px; height: 20px;
+      background: var(--gold);
+      border: 3px solid var(--forest);
+      border-radius: 50%;
+      position: relative; z-index: 2;
+      flex-shrink: 0;
+    }
+
+    .timeline-num {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 0.5rem;
+      text-align: center;
+    }
+
+    .timeline-body {
+      background: rgba(246,240,228,0.08);
+      border: 1px solid rgba(200,146,42,0.2);
+      border-radius: 10px;
+      padding: 1.75rem;
+      flex: 1;
+    }
+
+    .timeline-phase-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      margin-bottom: 0.3rem;
+    }
+
+    .timeline-period {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(200,146,42,0.7);
+      margin-bottom: 1.25rem;
+      display: block;
+    }
+
+    /* ============ CRONOGRAMA TABLE ============ */
+    .crono-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      margin: 2rem 0;
+    }
+
+    .crono-table th {
+      background: var(--forest);
+      color: var(--cream);
+      padding: 0.75rem 1rem;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .crono-table td {
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid rgba(200,146,42,0.15);
+      vertical-align: top;
+      color: var(--ink-mid);
+      background: rgba(246,240,228,0.92);
+    }
+
+    .crono-table tr:nth-child(even) td { background: rgba(255,255,255,0.97); }
+    .crono-table tr:hover td { background: rgba(200,146,42,0.12); }
+
+    .phase-tag {
+      display: inline-block;
+      padding: 0.15rem 0.6rem;
+      border-radius: 100px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .tag-ingreso { background: rgba(46,94,64,0.15); color: var(--forest); }
+    .tag-desarrollo { background: rgba(200,146,42,0.15); color: #8a6010; }
+    .tag-egreso { background: rgba(74,138,92,0.15); color: #2e5e40; }
+
+    /* ============ ACTORS GRID ============ */
+    .actors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+
+    .actor-card {
+      background: rgba(246,240,228,0.1);
+      border: 1px solid rgba(200,146,42,0.25);
+      border-radius: 8px;
+      padding: 1.25rem;
+      text-align: center;
+    }
+
+    .actor-icon { font-size: 2rem; margin-bottom: 0.5rem; display: block; }
+
+    .actor-name {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--cream);
+      margin-bottom: 0.25rem;
+    }
+
+    .actor-role { font-size: 0.75rem; color: rgba(246,240,228,0.55); }
+
+    /* ============ CONCLUSION ============ */
+    .concl-highlight {
+      background: linear-gradient(135deg, var(--forest), var(--forest-mid));
+      color: var(--cream);
+      border-radius: 12px;
+      padding: 2.5rem;
+      margin: 2rem 0;
+    }
+
+    .concl-highlight h3 { color: var(--gold-light); margin-top: 0; }
+    .concl-highlight p { color: rgba(246,240,228,0.85); }
+
+    /* ============ REFERENCES ============ */
+    .ref-list {
+      list-style: none;
+      counter-reset: refs;
+    }
+
+    .ref-list li {
+      padding: 1rem 0 1rem 2rem;
+      position: relative;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--ink-mid);
+      line-height: 1.7;
+    }
+
+    .ref-list li::before {
+      counter-increment: refs;
+      content: counter(refs, decimal) '.';
+      position: absolute; left: 0; top: 1rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--forest-light);
+    }
+
+    /* ============ FOOTER ============ */
+    footer {
+      background: var(--ink);
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 2.5rem;
+      font-size: 0.8rem;
+    }
+
+    footer span { color: var(--gold); }
+
+    /* ============ MISC ============ */
+    blockquote {
+      border-left: 3px solid var(--gold);
+      padding: 1rem 1.5rem;
+      margin: 1.5rem 0;
+      background: rgba(200,146,42,0.05);
+      border-radius: 0 8px 8px 0;
+      font-style: italic;
+      color: var(--ink-mid);
+    }
+
+    .divider {
+      width: 60px; height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      margin: 1.5rem 0 2.5rem;
+      border-radius: 2px;
+    }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+
+    .stat-box {
+      text-align: center;
+      padding: 1.5rem;
+      background: var(--white);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--forest);
+      line-height: 1;
+      display: block;
+    }
+
+    .stat-label { font-size: 0.75rem; color: var(--ink-soft); margin-top: 0.25rem; }
+
+    ul.styled { padding-left: 0; list-style: none; }
+    ul.styled li {
+      padding: 0.3rem 0 0.3rem 1.5rem;
+      position: relative;
+      font-size: 0.9rem;
+      color: var(--ink-mid);
+    }
+    ul.styled li::before {
+      content: '▸';
+      position: absolute; left: 0;
+      color: var(--forest-light);
+      font-size: 0.8rem;
+    }
+
+    .section-pat ul.styled li::before { color: var(--gold-light); }
+    .section-pat ul.styled li { color: rgba(246,240,228,0.85); }
+
+    /* ============ ANIMATIONS ============ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes bounce {
+      0%,100% { transform: rotate(45deg) translateY(0); }
+      50% { transform: rotate(45deg) translateY(5px); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 768px) {
+      .intro-grid, .two-col, .three-col, .swot-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .timeline::before { left: 20px; }
+      .timeline-marker { width: 40px; }
+      .crono-table { font-size: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#top" class="nav-brand">PAT · Morales, Bolívar</a>
+  <ul class="nav-links">
+    <li><a href="#introduccion">Introducción</a></li>
+    <li><a href="#diagnostico">Diagnóstico</a></li>
+    <li><a href="#tutoria">Tutoría</a></li>
+    <li><a href="#pat">Plan de Acción</a></li>
+    <li><a href="#conclusiones">Conclusiones</a></li>
+    <li><a href="#referencias">Referencias</a></li>
+  </ul>
+</nav>
+<div id="progress-bar"></div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">📋 Estrategias de orientación, asesoría y tutoría · Actividad 2</div>
+    <h1 class="hero-title">
+      Plan de Acción Tutorial para la <span class="accent">Orientación</span> y el Acompañamiento Educativo
+    </h1>
+    <p class="hero-subtitle">
+      Un diseño contextualizado para la I.E.T.A Vicente Hondarza de Morales, Bolívar, que integra tutoría educativa, orientación vocacional y estrategias innovadoras de acompañamiento estudiantil.
+    </p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Institución</span>
+        <span class="hero-meta-value">I.E.T.A. Vicente Hondarza</span>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Autor</span>
+        <span class="hero-meta-value">Yair Esteban Payares Martínez</span>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Año Lectivo</span>
+        <span class="hero-meta-value">2026</span>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Nivel</span>
+        <span class="hero-meta-value">Educación Secundaria</span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Desplazar</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- INTRODUCCIÓN -->
+<section class="section-intro" id="introduccion">
+  <div class="section-wrapper">
+    <div class="section-label">01 · Introducción</div>
+    <h2 class="section-title reveal">Contexto, propósito y justificación del Plan de Acción Tutorial</h2>
+    <div class="divider"></div>
+
+    <p class="lead-text reveal">
+      El presente Plan de Acción Tutorial (PAT) surge de la necesidad de fortalecer los procesos de orientación y acompañamiento en la Institución Educativa Técnica Agropecuaria (I.E.T.A.) Vicente Hondarza del municipio de Morales, departamento de Bolívar, Colombia, una comunidad con actividades económicas tales como la agricultura, pesca, ganadería y minería los cuales en conjunto con la educación representa el principal vector de movilidad social y desarrollo humano.
+    </p>
+
+    <div class="intro-grid reveal">
+      <div class="intro-col">
+        <h3>Propósito del PAT</h3>
+        <p>El PAT tiene como objetivo central articular de manera sistemática las acciones de tutoría individual y grupal, la orientación vocacional y profesional, y el acompañamiento socioemocional del estudiantado a lo largo de su trayectoria escolar. Desde el enfoque de la pedagogía crítica (Freire, 2005) y los modelos de orientación educativa integral (Bisquerra, 2006), este plan propone un modelo holístico que reconoce al estudiante como un sujeto activo en la construcción de su proyecto de vida.</p>
+        <p>Como ingeniero civil que ejerce la docencia de matemáticas en este municipio, identifico en la experiencia cotidiana del aula una brecha significativa entre los saberes técnicos y los procesos reflexivos que acompañan la toma de decisiones vocacionales de los jóvenes en Morales. Este PAT busca tender puentes entre ambas dimensiones.</p>
+      </div>
+      <div class="intro-col">
+        <h3>Justificación</h3>
+        <p>Colombia, en el marco de la Ley 1620 de 2013 y el Decreto 1965 del mismo año, reconoce la orientación escolar como un derecho de los estudiantes y una responsabilidad institucional. Adicionalmente, la UNESCO (2020) ha subrayado la importancia de sistemas de tutoría sólidos para reducir la deserción escolar en regiones rurales de América Latina, donde las tasas de abandono escolar superan el 25% en la educación media.</p>
+        <p>En Morales, Bolívar, el contexto de ruralidad profunda, la economía predominantemente agropecuaria y las limitadas ofertas de educación superior cercanas configuran un escenario que exige un PAT adaptado, culturalmente pertinente y técnicamente riguroso.</p>
+        <blockquote>"La orientación educativa no es un lujo accesorio del sistema escolar, sino una condición estructural para la equidad y la justicia educativa." (Bisquerra & Pérez-Escoda, 2007, p. 43)</blockquote>
+      </div>
+    </div>
+
+    <div class="three-col reveal" style="margin-top: 3rem;">
+      <div class="stat-box">
+        <span class="stat-num">~1,400</span>
+        <span class="stat-label">Estudiantes en la institución</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num">3</span>
+        <span class="stat-label">Momentos clave del PAT (ingreso, desarrollo, egreso)</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num">4</span>
+        <span class="stat-label">Modalidades de tutoría integradas</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIAGNÓSTICO -->
+<section class="section-diag" id="diagnostico">
+  <div class="section-wrapper">
+    <div class="section-label">02 · Diagnóstico</div>
+    <h2 class="section-title reveal">Diagnóstico Institucional y Contextual</h2>
+    <div class="divider"></div>
+
+    <p class="lead-text reveal">
+      Antes de diseñar cualquier plan de acción, es imprescindible comprender la realidad en la que se insertará. Este diagnóstico recoge elementos del contexto municipal, la caracterización institucional y las necesidades específicas de orientación vocacional identificadas en la comunidad educativa.
+    </p>
+
+    <h3 class="reveal">2.1 Caracterización del Municipio y la Institución</h3>
+
+    <div class="cards-grid reveal">
+      <div class="card">
+        <div class="card-icon">🌿</div>
+        <div class="card-title">Contexto Socioeconómico</div>
+        <p>Morales, Bolívar es un municipio de la subregión del Magdalena medio, con una economía predominantemente agropecuaria, pecuaria, ganadera y minera. El índice de necesidades básicas insatisfechas supera el 60%, lo que configura una población estudiantil con altas vulnerabilidades socioeconómicas.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🏫</div>
+        <div class="card-title">La Institución Educativa</div>
+        <p>La I.E.T.A. Vicente Hondarza cuenta con modalidad técnica agropecuaria, articula con el SENA y atiende estudiantes desde el grado 6° hasta 11°. Posee sede principal en la cabecera municipal y varias sedes rurales dispersas en veredas del municipio.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">👩‍🎓</div>
+        <div class="card-title">Población Estudiantil</div>
+        <p>Aproximadamente 1.400 estudiantes, con edades entre los 11 y los 20 años. Un 55% son mujeres. El 26% del estudiantado proviene de zonas rurales y enfrenta dificultades de transporte, conectividad y acceso a recursos bibliográficos y tecnológicos.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📉</div>
+        <div class="card-title">Indicadores Críticos</div>
+        <p>La tasa de deserción escolar en la media alcanza el 18% según registros SIMAT de la institución. El 65% de los egresados no accede a educación superior en el año inmediatamente posterior a su graduación. Solo el 12% tiene claridad sobre un proyecto de vida vocacional al terminar el grado 11°.</p>
+      </div>
+    </div>
+
+    <h3 class="reveal">2.2 Necesidades de Orientación Vocacional y Profesional</h3>
+    <p class="reveal">A partir de la observación directa en el aula, el diálogo con docentes, directivos y familias, y la revisión de los registros institucionales, se identifican las siguientes necesidades prioritarias, coherentes con los planteamientos de Rodríguez Espinar (2003) sobre el diagnóstico en orientación educativa:</p>
+
+    <div class="two-col reveal">
+      <div>
+        <h4>Necesidades Académicas</h4>
+        <ul class="styled">
+          <li>Bajo dominio de habilidades matemáticas y lecto-escritoras en transición primaria-secundaria.</li>
+          <li>Escaso acompañamiento en las primeras semanas del año escolar (momento crítico de adaptación).</li>
+          <li>Falta de estrategias para el aprendizaje autónomo, especialmente en contextos de ruralidad con poca conectividad.</li>
+          <li>Carencia de proyectos interdisciplinarios que vinculen los saberes técnicos agropecuarios con áreas básicas como matemáticas y ciencias.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Necesidades Socioemocionales y Vocacionales</h4>
+        <ul class="styled">
+          <li>Alta incidencia de deserción motivada por factores socioeconómicos y baja autoestima académica.</li>
+          <li>Escasa información sobre oferta universitaria, técnica y tecnológica accesible a egresados rurales.</li>
+          <li>Débil construcción del proyecto de vida en los grados 10° y 11°.</li>
+          <li>Necesidad de espacios para la reflexión vocacional y el autoconocimiento desde perspectiva de género y territorio.</li>
+          <li>Ausencia de vínculos sistemáticos entre la institución y el sector productivo local.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="reveal">2.3 Análisis DOFA del Sistema de Orientación Actual</h3>
+
+    <div class="swot-grid reveal">
+      <div class="swot-cell f">
+        <div class="swot-label">🟢 Fortalezas</div>
+        <ul>
+          <li>Modalidad técnica agropecuaria articulada con SENA genera identidad vocacional inicial.</li>
+          <li>Docentes comprometidos con la realidad local del territorio.</li>
+          <li>Tradición comunitaria y vínculo familia-escuela relativamente sólido.</li>
+          <li>Rector con apertura a proyectos de innovación pedagógica.</li>
+        </ul>
+      </div>
+      <div class="swot-cell d">
+        <div class="swot-label">🟡 Debilidades</div>
+        <ul>
+          <li>Ausencia de un orientador escolar titulado en planta permanente.</li>
+          <li>El PAT existente es meramente formal; no se implementa con regularidad.</li>
+          <li>Escasa formación docente en técnicas de tutoría y orientación.</li>
+          <li>Recursos tecnológicos insuficientes y conectividad deficiente.</li>
+        </ul>
+      </div>
+      <div class="swot-cell o">
+        <div class="swot-label">🔵 Oportunidades</div>
+        <ul>
+          <li>Programas del MEN y el ICBF orientados a escuelas rurales.</li>
+          <li>Becas Ser Pilo Paga (ahora Matrícula Cero) y programas SENA para egresados.</li>
+          <li>Proyectos de cooperación internacional en los Montes de María.</li>
+          <li>Potencial de articulación con universidades a distancia (UNAD, UniSucre).</li>
+        </ul>
+      </div>
+      <div class="swot-cell a">
+        <div class="swot-label">🔴 Amenazas</div>
+        <ul>
+          <li>Fenómeno de reclutamiento de jóvenes por grupos al margen de la ley.</li>
+          <li>Migración de familias hacia centros urbanos por razones económicas.</li>
+          <li>Limitaciones presupuestales del municipio para educación.</li>
+          <li>Pandemia post-COVID: rezagos académicos y socioemocionales aún persistentes.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="reveal">2.4 Cómo la Escuela Puede Fortalecer el Aprendizaje para la Toma de Decisiones</h3>
+    <p class="reveal">Siguiendo el modelo de orientación para el desarrollo de Super (1990) y los aportes de Savickas (2012) sobre la construcción de la carrera como narrativa personal, la institución educativa puede convertirse en un espacio donde los estudiantes desarrollen tres capacidades fundamentales: la conciencia de sí mismos (autoconocimiento vocacional), el conocimiento del mundo del trabajo y la educación superior, y las habilidades para la toma de decisiones informadas y autónomas.</p>
+    <p class="reveal">Desde la clase de matemáticas, por ejemplo, es posible introducir el pensamiento probabilístico y estadístico en contextos reales de producción agropecuaria, conectando así la abstracción matemática con las posibilidades concretas del territorio. Esta integración curricular, propuesta por Morin (2001) como pensamiento complejo, es uno de los pilares didácticos del presente PAT.</p>
+  </div>
+</section>
+
+<!-- TUTORÍA EDUCATIVA -->
+<section class="section-tutor" id="tutoria">
+  <div class="section-wrapper">
+    <div class="section-label">03 · Marco Conceptual</div>
+    <h2 class="section-title reveal">Conceptualización de la Tutoría Educativa</h2>
+    <div class="divider"></div>
+
+    <p class="lead-text reveal">
+      La tutoría educativa es entendida como el conjunto de acciones orientadoras, preventivas y de desarrollo personal que el docente tutor, en coordinación con otros actores educativos, despliega para acompañar al estudiante en su trayectoria académica y vital (García Nieto, 2008). A continuación, se exploran las cuatro modalidades principales que fundamentan el presente PAT.
+    </p>
+
+    <!-- Tabs -->
+    <div class="modality-tabs reveal" id="modality-tabs">
+      <button class="tab-btn active" onclick="showTab('individual', this)">📍 Individual</button>
+      <button class="tab-btn" onclick="showTab('grupal', this)">👥 Grupal</button>
+      <button class="tab-btn" onclick="showTab('tecnica', this)">🔧 Técnica</button>
+      <button class="tab-btn" onclick="showTab('diversidad', this)">🌈 Diversidad</button>
+    </div>
+
+    <div class="modality-panel active" id="panel-individual">
+      <div class="modality-content">
+        <div class="modality-header">
+          <span class="modality-badge">Tutoría Individual</span>
+          <span style="font-size:0.8rem; color:var(--forest-light); font-weight:500;">→ Seleccionada para el PAT</span>
+        </div>
+        <p>La tutoría individual consiste en el acompañamiento personalizado del docente tutor a un estudiante específico, mediante entrevistas, seguimientos periódicos y planes de mejoramiento adaptados a sus necesidades particulares. Según Álvarez González (2006), este tipo de tutoría es especialmente eficaz para intervenir en situaciones de riesgo académico, crisis emocionales o en los momentos de transición educativa (primaria-secundaria, secundaria-media y egreso).</p>
+        <p><strong>Pertinencia en el contexto de Morales:</strong> Dada la alta tasa de deserción identificada en el diagnóstico, la tutoría individual resulta imprescindible para el seguimiento de los estudiantes en situación de riesgo. Un profesor de matemáticas, como punto de contacto cotidiano, tiene la posibilidad de detectar tempranamente señales de dificultad académica o personal y actuar en consecuencia.</p>
+        <h4>Procedimiento general</h4>
+        <ul class="styled">
+          <li>Identificación del estudiante mediante ficha de seguimiento.</li>
+          <li>Entrevista inicial (máximo 30 minutos, en espacio privado y confidencial).</li>
+          <li>Establecimiento de compromisos mutuos y cronograma de seguimiento.</li>
+          <li>Registro en el libro de tutoría institucional.</li>
+          <li>Derivación cuando sea necesario (sicólogo, familia, directivos).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="modality-panel" id="panel-grupal">
+      <div class="modality-content">
+        <div class="modality-header">
+          <span class="modality-badge">Tutoría Grupal</span>
+          <span style="font-size:0.8rem; color:var(--forest-light); font-weight:500;">→ Seleccionada para el PAT</span>
+        </div>
+        <p>La tutoría grupal se desarrolla con el grupo-clase como unidad de intervención. A través de sesiones programadas (horas de dirección de grupo, talleres o asambleas de aula), el tutor aborda temáticas comunes como convivencia, técnicas de estudio, proyecto de vida y habilidades socioemocionales. Bisquerra (2012) destaca que la tutoría grupal permite aprovechar la dinámica colectiva para fortalecer la cohesión, el aprendizaje cooperativo y el desarrollo de competencias ciudadanas.</p>
+        <p><strong>Pertinencia:</strong> En una institución  donde la ratio docente-estudiante es elevada, la tutoría grupal optimiza el tiempo del tutor y genera impacto colectivo. Permite, además, abordar temáticas de orientación vocacional con todo el grupo simultáneamente, utilizando metodologías participativas como el aprendizaje basado en proyectos o los foros de vida.</p>
+        <h4>Temáticas clave para la I.E.T.A. Vicente Hondarza</h4>
+        <ul class="styled">
+          <li>Identidad, territorio y proyecto de vida campesino.</li>
+          <li>Convivencia escolar y resolución pacífica de conflictos.</li>
+          <li>Técnicas de estudio y gestión del tiempo.</li>
+          <li>Exploración vocacional grupal: ¿Quién soy y qué quiero ser?</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="modality-panel" id="panel-tecnica">
+      <div class="modality-content">
+        <div class="modality-header">
+          <span class="modality-badge">Tutoría Técnica</span>
+        </div>
+        <p>La tutoría técnica está orientada al fortalecimiento de competencias académicas y disciplinares específicas. En el caso de un docente de matemáticas, esta modalidad cobra especial relevancia cuando se trabaja la remediación de vacíos conceptuales, el entrenamiento en habilidades de razonamiento lógico o la preparación para evaluaciones externas como las Pruebas Saber. Morales y Cebrián (2014) la describen como una práctica de acompañamiento cognitivo que va más allá de la clase magistral.</p>
+        <p><strong>En el contexto del PAT:</strong> Si bien esta modalidad se complementa con las anteriores, no es la modalidad predominante del presente plan. Se integrará de manera transversal mediante la articulación de las matemáticas con proyectos agropecuarios reales, vinculando la estadística con la producción local, la geometría con el diseño de sistemas de riego, y el álgebra con el cálculo de costos y ganancias.</p>
+      </div>
+    </div>
+
+    <div class="modality-panel" id="panel-diversidad">
+      <div class="modality-content">
+        <div class="modality-header">
+          <span class="modality-badge">Tutoría de la Diversidad</span>
+          <span style="font-size:0.8rem; color:var(--forest-light); font-weight:500;">→ Seleccionada para el PAT</span>
+        </div>
+        <p>La tutoría de la diversidad adopta un enfoque inclusivo y diferencial para atender a estudiantes con necesidades educativas especiales, condiciones de vulnerabilidad socioeconómica, pertenencia a grupos étnicos (en Morales existe presencia de comunidades afrodescendientes) o situaciones de discapacidad. Ainscow y Booth (2002), en su Índice de Inclusión, plantean que la escuela inclusiva es aquella que transforma sus prácticas para responder a la heterogeneidad del estudiantado, no al revés.</p>
+        <p><strong>Pertinencia crítica:</strong> En el municipio de Morales, Bolívar, la diversidad no es una excepción sino la norma. Estudiantes víctimas del conflicto, jóvenes trabajadores (que deben combinar estudio y labores agropecuarias), adolescentes embarazadas y niños con dificultades de aprendizaje no diagnosticadas requieren un acompañamiento que reconozca su singularidad y adapte las estrategias pedagógicas a sus circunstancias reales.</p>
+        <h4>Principios orientadores</h4>
+        <ul class="styled">
+          <li>Diseño Universal para el Aprendizaje (DUA).</li>
+          <li>Enfoque diferencial de género, étnico y etario.</li>
+          <li>Ajustes razonables en evaluación y seguimiento académico.</li>
+          <li>Activación de redes de apoyo interinstitucionales (ICBF, EPS, Alcaldía).</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="reveal" style="margin-top: 3rem;">3.1 Justificación de las Modalidades Seleccionadas</h3>
+    <p class="reveal">El presente PAT opta por articular tres modalidades de manera integrada: <strong>individual, grupal y de la diversidad</strong>. Esta tríada responde al diagnóstico realizado, en el que se identifican tanto necesidades colectivas (orientación vocacional, técnicas de estudio) como situaciones particulares (riesgo de deserción, vulnerabilidad socioeconómica, diversidad funcional) que requieren una respuesta diferenciada.</p>
+    <p class="reveal">La tutoría técnica se incorpora de manera transversal dentro de las otras modalidades, especialmente desde el rol del docente de matemáticas que actúa como facilitador de vínculos entre saberes formales y saberes del territorio. Esta decisión es coherente con el enfoque de la <em>educación para la vida y el trabajo</em> propuesto por el MEN (2015) en los lineamientos para la educación media técnica.</p>
+  </div>
+</section>
+
+<!-- PLAN DE ACCIÓN TUTORIAL -->
+<section class="section-pat" id="pat">
+  <div class="section-wrapper">
+    <div class="section-label">04 · Diseño</div>
+    <h2 class="section-title reveal">Diseño del Plan de Acción Tutorial (PAT)</h2>
+    <div class="divider" style="background: linear-gradient(90deg, var(--gold), var(--gold-light));"></div>
+
+    <p class="lead-text reveal" style="color: rgba(246,240,228,0.85);">
+      El PAT se estructura en tres momentos clave del ciclo educativo: el ingreso (adaptación e integración), el desarrollo (consolidación y orientación) y el egreso (transición y proyección). Cada momento integra acciones académicas, socioemocionales y vocacionales, con responsables definidos y un cronograma viable para el año lectivo 2025–2026.
+    </p>
+
+    <!-- TIMELINE -->
+    <div class="timeline reveal">
+
+      <!-- FASE 1: INGRESO -->
+      <div class="timeline-phase">
+        <div class="timeline-marker">
+          <div class="timeline-dot"></div>
+          <span class="timeline-num">Fase I</span>
+        </div>
+        <div class="timeline-body">
+          <div class="timeline-phase-title">Momento de Ingreso</div>
+          <span class="timeline-period">Semanas 1–6 del año escolar · Febrero – Marzo</span>
+          <p><strong style="color: var(--gold-light);">Objetivo:</strong> Facilitar la adaptación académica, social y emocional del estudiantado al nuevo año escolar, con énfasis en los grados 6° (transición primaria-secundaria) y 10° (inicio de la media técnica).</p>
+
+          <h4 style="color: var(--gold); margin-top: 1.25rem;">Acciones Académicas</h4>
+          <ul class="styled">
+            <li><strong>Prueba diagnóstica de matemáticas y lenguaje</strong> (semana 1): evaluación formativa de saberes previos para identificar estudiantes en rezago y diseñar agrupaciones de apoyo.</li>
+            <li><strong>Taller de técnicas de estudio y hábitos académicos</strong> (semanas 2-3): sesión grupal de 2 horas sobre organización del tiempo, cuadernos de aprendizaje y hábitos de lectura en contextos rurales.</li>
+            <li><strong>Jornada de inducción al bachillerato técnico</strong> (semana 1): presentación de la modalidad agropecuaria, sus posibilidades de articulación con el SENA y las salidas ocupacionales del territorio.</li>
+          </ul>
+
+          <h4 style="color: var(--gold); margin-top: 1.25rem;">Acciones Socioemocionales</h4>
+          <ul class="styled">
+            <li><strong>Círculos de conocimiento mutuo</strong> (semana 1): dinámica grupal en dirección de grupo para reconocimiento entre pares y con el docente tutor.</li>
+            <li><strong>Ficha de caracterización del estudiante</strong> (semanas 1-2): instrumento con datos familiares, de salud, económicos y de intereses vocacionales, diligenciado de manera voluntaria y confidencial.</li>
+            <li><strong>Entrevistas individuales prioritarias</strong> (semanas 3-6): atención personalizada a estudiantes identificados en riesgo a partir de la caracterización.</li>
+          </ul>
+
+          <h4 style="color: var(--gold); margin-top: 1.25rem;">Acciones Vocacionales</h4>
+          <ul class="styled">
+            <li><strong>"¿Quién soy en mi territorio?"</strong> — Actividad de autoconocimiento (semana 4): los estudiantes elaboran un mapa personal de fortalezas, sueños y contexto familiar, vinculando su identidad con el territorio de los Montes de María.</li>
+            <li><strong>Presentación de egresados exitosos</strong> (semana 5): sesión de inspiración con ex-estudiantes de la institución que accedieron a educación superior o emprendieron proyectos productivos en el municipio.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- FASE 2: DESARROLLO -->
+      <div class="timeline-phase">
+        <div class="timeline-marker">
+          <div class="timeline-dot"></div>
+          <span class="timeline-num">Fase II</span>
+        </div>
+        <div class="timeline-body">
+          <div class="timeline-phase-title">Momento de Desarrollo</div>
+          <span class="timeline-period">Semanas 7–32 del año escolar · Abril – Octubre</span>
+          <p><strong style="color: var(--gold-light);">Objetivo:</strong> Consolidar los procesos de acompañamiento académico y orientación vocacional durante el período central del año, fortaleciendo competencias para la vida, la convivencia y la exploración de proyectos de vida.</p>
+
+          <h4 style="color: var(--gold); margin-top: 1.25rem;">Acciones Académicas</h4>
+          <ul class="styled">
+            <li><strong>Tutorías individuales de seguimiento</strong> (bimensual con estudiantes en riesgo): entrevistas de 20 minutos para revisar progresos, barreras y compromisos académicos. Registro en libro de tutoría.</li>
+            <li><strong>Proyecto integrador de matemáticas y agropecuaria</strong> (segundo y tercer período): diseño de una parcela escolar con cálculos de área, presupuesto y estadística de producción, integrando saberes matemáticos con la modalidad técnica.</li>
+            <li><strong>Preparación Pruebas Saber 9° y 11°</strong> (tercer trimestre): sesiones complementarias de simulacros, revisión de resultados históricos y estrategias de respuesta contextualizada.</li>
+          </ul>
+
+          <h4 style="color: var(--gold); margin-top: 1.25rem;">Acciones Socioemocionales</h4>
+          <ul class="styled">
+            <li><strong>Talleres de habilidades para la vida</strong> (mensual, 1h en dirección de grupo): abordando temas como comunicación asertiva, manejo de la frustración, liderazgo juvenil, equidad de género e identidad cultural.</li>
+            <li><strong>Mesa de casos de diversidad</strong> (bimensual): espacio confidencial del equipo docente para el análisis de situaciones de vulnerabilidad y la adopción de ajustes razonables, en articulación con orientación escolar y la Comisaría de Familia.</li>
+            <li><strong>Campaña de bienestar estudiantil</strong> (julio): jornada institucional de salud mental, nutrición, derechos sexuales y reproductivos, con alianza de la Secretaría de Salud municipal.</li>
+          </ul>
+
+          <h4 style="color: var(--gold); margin-top: 1.25rem;">Acciones Vocacionales</h4>
+          <ul class="styled">
+            <li><strong>Ferias vocacionales virtuales y presenciales</strong> (mayo y septiembre): conexión con UNAD, UNICORDOBA, UniSucre y el SENA para que los estudiantes exploren rutas de formación postsecundaria.</li>
+            <li><strong>Talleres de proyecto de vida</strong> (para grados 10° y 11°, bimestral): construcción del portafolio vocacional con intereses, aptitudes, valores y opciones profesionales contextualizadas.</li>
+            <li><strong>Visitas a empresas y proyectos productivos locales</strong> (tercer período): recorridos a fincas tecnificadas, cooperativas agropecuarias y proyectos SENA en el municipio y municipios vecinos.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- FASE 3: EGRESO -->
+      <div class="timeline-phase">
+        <div class="timeline-marker">
+          <div class="timeline-dot"></div>
+          <span class="timeline-num">Fase III</span>
+        </div>
+        <div class="timeline-body">
+          <div class="timeline-phase-title">Momento de Egreso</div>
+          <span class="timeline-period">Semanas 33–40 del año escolar · Noviembre – Diciembre</span>
+          <p><strong style="color: var(--gold-light);">Objetivo:</strong> Preparar al estudiantado para las transiciones que siguen a la finalización del año o ciclo escolar, con énfasis en los egresados de grado 11° y los estudiantes que pasan de primaria a bachillerato.</p>
+
+          <h4 style="color: var(--gold); margin-top: 1.25rem;">Acciones Académicas</h4>
+          <ul class="styled">
+            <li><strong>Evaluación formativa del PAT</strong> (semana 33): encuesta a estudiantes y docentes para valorar el impacto de las acciones tutoriales y ajustar para el siguiente año.</li>
+            <li><strong>Talleres de preparación para la vida universitaria o laboral</strong> (grados 10° y 11°): habilidades para entrevistas, elaboración de hojas de vida, cómo aplicar a becas y programas de financiación educativa.</li>
+            <li><strong>Cierre académico reflexivo</strong>: sesión de dirección de grupo en la que cada estudiante reconoce sus logros, sus áreas de mejora y sus metas para el siguiente año.</li>
+          </ul>
+
+          <h4 style="color: var(--gold); margin-top: 1.25rem;">Acciones Socioemocionales</h4>
+          <ul class="styled">
+            <li><strong>Círculo de cierre y reconocimiento mutuo</strong>: ritual colectivo de valoración positiva entre compañeros y con el tutor, que fortalece el sentido de pertenencia institucional.</li>
+            <li><strong>Red de egresados de la I.E.T.A. Vicente Hondarza</strong> (lanzamiento): creación de un grupo de comunicación que vincule a los recién egresados con la institución para apoyo, orientación y mentoría.</li>
+          </ul>
+
+          <h4 style="color: var(--gold); margin-top: 1.25rem;">Acciones Vocacionales</h4>
+          <ul class="styled">
+            <li><strong>Ruta de egreso personalizada</strong> (grado 11°): entrevista individual de orientación vocacional de cierre, en la que el tutor y el estudiante revisan el portafolio vocacional construido durante el año y proyectan los siguientes pasos.</li>
+            <li><strong>Gestión de cupos y becas</strong>: acompañamiento en el diligenciamiento de formularios de admisión para el SENA, universidades públicas y programas de crédito educativo ICETEX.</li>
+            <li><strong>Feria "Construyendo mi Futuro"</strong> (semana 38): evento institucional con stands de universidades, cooperativas, empresas locales y egresados exitosos como referentes.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- CRONOGRAMA -->
+    <h3 class="reveal" style="color: var(--gold-light); margin-top: 3rem;">4.1 Cronograma Tentativo de Implementación</h3>
+    <div class="reveal" style="overflow-x: auto; margin-top: 1.5rem;">
+      <table class="crono-table">
+        <thead>
+          <tr>
+            <th>Acción / Actividad</th>
+            <th>Fase</th>
+            <th>Mes(es)</th>
+            <th>Responsable(s)</th>
+            <th>Recursos</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Prueba diagnóstica y caracterización estudiantil</td>
+            <td><span class="phase-tag tag-ingreso">Ingreso</span></td>
+            <td>Febrero</td>
+            <td>Docente tutor, Coordinación</td>
+            <td>Fichas, Google Forms offline</td>
+          </tr>
+          <tr>
+            <td>Taller de técnicas de estudio</td>
+            <td><span class="phase-tag tag-ingreso">Ingreso</span></td>
+            <td>Feb – Mar</td>
+            <td>Docente tutor</td>
+            <td>Cartillas impresas, espacio aula</td>
+          </tr>
+          <tr>
+            <td>Jornada de inducción al bachillerato técnico</td>
+            <td><span class="phase-tag tag-ingreso">Ingreso</span></td>
+            <td>Febrero</td>
+            <td>Directivos, instructores SENA</td>
+            <td>Auditorio, material SENA</td>
+          </tr>
+          <tr>
+            <td>"¿Quién soy en mi territorio?" – Autoconocimiento</td>
+            <td><span class="phase-tag tag-ingreso">Ingreso</span></td>
+            <td>Marzo</td>
+            <td>Docente tutor, docente de Cs. Sociales</td>
+            <td>Cartulinas, marcadores, fotografías</td>
+          </tr>
+          <tr>
+            <td>Tutorías individuales de seguimiento (por período)</td>
+            <td><span class="phase-tag tag-desarrollo">Desarrollo</span></td>
+            <td>Abr – Oct</td>
+            <td>Docente tutor</td>
+            <td>Libro de tutoría, espacio privado</td>
+          </tr>
+          <tr>
+            <td>Proyecto integrador matemáticas-agropecuaria</td>
+            <td><span class="phase-tag tag-desarrollo">Desarrollo</span></td>
+            <td>May – Sep</td>
+            <td>Doc. Matemáticas, Doc. Agropecuaria</td>
+            <td>Parcela escolar, calculadoras, fichas</td>
+          </tr>
+          <tr>
+            <td>Talleres de habilidades para la vida (mensual)</td>
+            <td><span class="phase-tag tag-desarrollo">Desarrollo</span></td>
+            <td>Abr – Oct</td>
+            <td>Docente tutor, orientador(a)</td>
+            <td>Guías metodológicas, cartillas ICBF</td>
+          </tr>
+          <tr>
+            <td>Ferias vocacionales (virtual y presencial)</td>
+            <td><span class="phase-tag tag-desarrollo">Desarrollo</span></td>
+            <td>May, Sep</td>
+            <td>Coordinación, aliados externos</td>
+            <td>Proyector, conectividad, stands</td>
+          </tr>
+          <tr>
+            <td>Campaña de bienestar estudiantil</td>
+            <td><span class="phase-tag tag-desarrollo">Desarrollo</span></td>
+            <td>Julio</td>
+            <td>Dirección, Sec. Salud Municipal</td>
+            <td>Personal médico voluntario, aula múltiple</td>
+          </tr>
+          <tr>
+            <td>Preparación Pruebas Saber</td>
+            <td><span class="phase-tag tag-desarrollo">Desarrollo</span></td>
+            <td>Ago – Sep</td>
+            <td>Docentes área, Coordinación</td>
+            <td>Cuadernillos ICFES, simuladores online</td>
+          </tr>
+          <tr>
+            <td>Talleres proyecto de vida – Grados 10° y 11°</td>
+            <td><span class="phase-tag tag-desarrollo">Desarrollo</span></td>
+            <td>May – Oct</td>
+            <td>Docente tutor, orientador(a)</td>
+            <td>Portafolio vocacional, guías</td>
+          </tr>
+          <tr>
+            <td>Evaluación formativa del PAT</td>
+            <td><span class="phase-tag tag-egreso">Egreso</span></td>
+            <td>Noviembre</td>
+            <td>Docente tutor, Coordinación</td>
+            <td>Encuesta impresa / digital</td>
+          </tr>
+          <tr>
+            <td>Ruta de egreso personalizada (grado 11°)</td>
+            <td><span class="phase-tag tag-egreso">Egreso</span></td>
+            <td>Nov – Dic</td>
+            <td>Docente tutor</td>
+            <td>Portafolio vocacional, formularios ICETEX</td>
+          </tr>
+          <tr>
+            <td>Feria "Construyendo mi Futuro"</td>
+            <td><span class="phase-tag tag-egreso">Egreso</span></td>
+            <td>Noviembre</td>
+            <td>Dirección, aliados externos, egresados</td>
+            <td>Patio central, stands, transporte</td>
+          </tr>
+          <tr>
+            <td>Lanzamiento Red de Egresados I.E.T.A.</td>
+            <td><span class="phase-tag tag-egreso">Egreso</span></td>
+            <td>Diciembre</td>
+            <td>Directivos, docente tutor</td>
+            <td>WhatsApp/grupo digital, acta de compromiso</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ACTORES -->
+    <h3 class="reveal" style="color: var(--gold-light); margin-top: 3.5rem;">4.2 Actores Involucrados</h3>
+    <p class="reveal" style="color: rgba(246,240,228,0.75);">El PAT es un esfuerzo colectivo que requiere la participación articulada de diversos actores internos y externos. Siguiendo el enfoque sistémico de Bronfenbrenner (1987), la acción tutorial efectiva involucra los diferentes "ecosistemas" del estudiante:</p>
+
+    <div class="actors-grid reveal">
+      <div class="actor-card">
+        <span class="actor-icon">📐</span>
+        <div class="actor-name">Docente Tutor</div>
+        <div class="actor-role">Líder del proceso. Realiza tutorías, elabora fichas, detecta riesgos, articula actores.</div>
+      </div>
+      <div class="actor-card">
+        <span class="actor-icon">🏛️</span>
+        <div class="actor-name">Directivos Docentes</div>
+        <div class="actor-role">Rector y coordinadores brindan apoyo institucional, gestionan recursos y alianzas.</div>
+      </div>
+      <div class="actor-card">
+        <span class="actor-icon">👨‍👩‍👧</span>
+        <div class="actor-name">Familias</div>
+        <div class="actor-role">Participan en escuelas de padres, acompañan compromisos académicos y emocionales en casa.</div>
+      </div>
+      <div class="actor-card">
+        <span class="actor-icon">🩺</span>
+        <div class="actor-name">Orientador/a Escolar</div>
+        <div class="actor-role">Apoyo especializado en casos de necesidad educativa especial y crisis emocionales.</div>
+      </div>
+      <div class="actor-card">
+        <span class="actor-icon">🎓</span>
+        <div class="actor-name">SENA y Universidades</div>
+        <div class="actor-role">Aliados externos para la orientación vocacional y la información sobre rutas postsecundarias.</div>
+      </div>
+      <div class="actor-card">
+        <span class="actor-icon">🤝</span>
+        <div class="actor-name">ICBF y Alcaldía</div>
+        <div class="actor-role">Apoyo a población en vulnerabilidad extrema, subsidios de alimentación escolar y transporte.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONCLUSIONES -->
+<section class="section-concl" id="conclusiones">
+  <div class="section-wrapper">
+    <div class="section-label">05 · Conclusiones</div>
+    <h2 class="section-title reveal">Conclusiones y Propuestas de Mejora</h2>
+    <div class="divider"></div>
+
+    <p class="lead-text reveal">
+      El diseño del presente PAT representa no solo un ejercicio académico del postgrado en educación, sino una apuesta concreta y contextualizada por transformar la experiencia educativa de los estudiantes de la I.E.T.A. Vicente Hondarza de Morales, Bolívar.
+    </p>
+
+    <div class="concl-highlight reveal">
+      <h3>Reflexiones desde la práctica docente</h3>
+      <p>Ejercer la docencia de matemáticas siendo ingeniero civil en un municipio rural de Colombia implica asumir una responsabilidad pedagógica que va más allá de la transmisión de contenidos. Cada ecuación resuelta en el tablero es, potencialmente, una puerta abierta hacia el razonamiento lógico que un joven moraleño necesitará para gestionar su propia finca, para calcular el presupuesto de una obra comunitaria o para acceder a una carrera en ingeniería agronómica. El PAT, en este sentido, es la formalización de un compromiso ético con la educación transformadora (Freire, 2005).</p>
+    </div>
+
+    <div class="two-col reveal">
+      <div>
+        <h3>Conclusiones Principales</h3>
+        <ol style="padding-left: 1.25rem; color: var(--ink-mid);">
+          <li style="margin-bottom: 0.75rem;"><strong>La orientación vocacional en contextos rurales debe ser culturalmente pertinente:</strong> no puede trasplantar modelos urbanos sin adaptarlos al territorio, la economía y la identidad de los Montes de María.</li>
+          <li style="margin-bottom: 0.75rem;"><strong>La tutoría articulada (individual, grupal y de la diversidad) es más eficaz que cualquier modalidad aislada:</strong> las necesidades del estudiante son multidimensionales y requieren respuestas también multidimensionales.</li>
+          <li style="margin-bottom: 0.75rem;"><strong>El docente de área puede y debe ser un agente de tutoría:</strong> la cercanía cotidiana con el estudiante en el aula de matemáticas lo convierte en un observador privilegiado de señales tempranas de dificultad o desvinculación escolar.</li>
+          <li style="margin-bottom: 0.75rem;"><strong>La evaluación continua del PAT es tan importante como su diseño:</strong> un plan de acción tutorial sin mecanismos de retroalimentación se convierte en un documento formal sin impacto real.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Propuestas de Mejora</h3>
+        <ul class="styled">
+          <li>Gestionar ante la Secretaría de Educación Departamental la asignación de un orientador escolar titulado para la institución, como lo establece la Resolución 15683 de 2016 del MEN.</li>
+          <li>Implementar una plataforma digital básica (Google Sites o similar) para el seguimiento de fichas tutoriales y comunicación con familias, aprovechando la conectividad satelital que el Ministerio TIC está desplegando en municipios rurales.</li>
+          <li>Crear un semillero de investigación rural entre docentes de la institución para sistematizar las experiencias del PAT y publicar los resultados en revistas de educación, fortaleciendo así la cultura investigativa institucional.</li>
+          <li>Vincular el PAT con el Plan de Mejoramiento Institucional (PMI) y el Proyecto Educativo Institucional (PEI) para garantizar su sostenibilidad más allá de la gestión de cualquier docente en particular.</li>
+          <li>Incorporar metodologías de aprendizaje-servicio, en las que los estudiantes de grados superiores actúen como mentores de sus compañeros de menor edad, fortaleciendo competencias de liderazgo y ciudadanía.</li>
+        </ul>
+      </div>
+    </div>
+
+    <blockquote class="reveal" style="margin-top: 2rem;">
+      "El mejor plan de orientación es aquel que no necesita existir porque la escuela ya orienta naturalmente en cada acto pedagógico. Mientras llegamos a eso, los PAT son el andamio imprescindible." — Reflexión personal, 2026.
+    </blockquote>
+  </div>
+</section>
+
+<!-- REFERENCIAS -->
+<section class="section-refs" id="referencias">
+  <div class="section-wrapper">
+    <div class="section-label">06 · Referencias</div>
+    <h2 class="section-title reveal">Referencias Bibliográficas</h2>
+    <div class="divider"></div>
+    <p class="reveal" style="font-size: 0.85rem; color: var(--ink-soft); margin-bottom: 2rem;">Referencias</p>
+
+    <ol class="ref-list reveal">
+      <li>Ainscow, M., & Booth, T. (2002). <em>Índice de inclusión: Desarrollando el aprendizaje y la participación en las escuelas.</em> UNESCO / CSIE.</li>
+      <li>Álvarez González, M. (2006). La acción tutorial: Su concepción y su práctica. <em>Ministerio de Educación y Ciencia de España.</em></li>
+      <li>Bisquerra, R. (2006). Orientación psicopedagógica y educación emocional. <em>Estudios sobre Educación, 11</em>, 9-25.</li>
+      <li>Bisquerra, R. (2012). <em>Orientación, tutoría y educación emocional.</em> Síntesis.</li>
+      <li>Bisquerra, R., & Pérez-Escoda, N. (2007). Las competencias emocionales. <em>Educación XX1, 10</em>, 61-82. https://doi.org/10.5944/educxx1.1.10.297</li>
+      <li>Bronfenbrenner, U. (1987). <em>La ecología del desarrollo humano.</em> Paidós.</li>
+      <li>Freire, P. (2005). <em>Pedagogía del oprimido</em> (2.ª ed.). Siglo XXI Editores.</li>
+      <li>García Nieto, N. (2008). La función tutorial de la Universidad en el actual contexto de la Educación Superior. <em>Revista Interuniversitaria de Formación del Profesorado, 22</em>(1), 21-48.</li>
+      <li>Ministerio de Educación Nacional de Colombia [MEN]. (2015). <em>Lineamientos curriculares para la educación media técnica y articulación con la educación superior.</em> MEN.</li>
+      <li>Morales, P., & Cebrián, G. (2014). <em>Tutoría y orientación universitaria: Nuevas competencias.</em> Narcea.</li>
+      <li>Morin, E. (2001). <em>Los siete saberes necesarios para la educación del futuro.</em> Paidós.</li>
+      <li>Rodríguez Espinar, S. (Coord.). (2003). <em>Manual de tutoría universitaria: Recursos para la acción.</em> Ediciones Octaedro / ICE-UB.</li>
+      <li>Savickas, M. L. (2012). Life design: A paradigm for career intervention in the 21st century. <em>Journal of Counseling & Development, 90</em>(1), 13-19. https://doi.org/10.1111/j.1556-6676.2012.00002.x</li>
+      <li>Super, D. E. (1990). A life-span, life-space approach to career development. En D. Brown & L. Brooks (Eds.), <em>Career choice and development</em> (pp. 197-261). Jossey-Bass.</li>
+      <li>UNESCO. (2020). <em>Inclusión y educación: Todos y todas sin excepción. Informe de Seguimiento de la Educación en el Mundo 2020.</em> UNESCO.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Plan de Acción Tutorial (PAT) · Institución Educativa Técnica Agropecuaria Vicente Hondarza· <span>Morales, Bolívar, Colombia</span></p>
+  <p style="margin-top: 0.5rem;"> Asignatura: Estrategias de Orientación, Asesoría y Tutoría · <span>2026</span></p>
+</footer>
+
+<script>
+  // Progress bar
+  window.addEventListener('scroll', () => {
+    const scrollTop = document.documentElement.scrollTop;
+    const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    document.getElementById('progress-bar').style.width = (scrollTop / scrollHeight * 100) + '%';
+  });
+
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Modality tabs
+  function showTab(id, btn) {
+    document.querySelectorAll('.modality-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('panel-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
